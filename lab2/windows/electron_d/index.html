@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      .container {
+        background-color: aqua;
+      }
+      #info {
+        display: grid;
+        grid-template-columns: auto auto auto;
+      }
+      #jumbo {
+        background-color: black;
+        color: whitesmoke;
+      }
+      span {
+        display: inline-flex;
+      }
+      #info-section {
+        display: grid;
+        grid-template-columns: auto;
+        padding: 15px;
+      }
+      .control-button {
+        font-size: 25px;
+        padding: 10px 20px;
+        margin: 5px;
+        background-color: aqua;
+        color: black;
+        border: none;
+        cursor: pointer;
+      }
+      .refresh-button {
+        font-size: 20px;
+        padding: 5px 15px;
+        margin: 10px;
+        background-color: lightgreen;
+        color: black;
+        border: none;
+        cursor: pointer;
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"
+    />
+    <script src="./index.js"></script>
+  </head>
+
+  <body>
+    <div class="container" width="100%">
+      <div class="jumbotron" id="jumbo">
+        <h2>Lab 2 CS 437</h2>
+        <h5>Kerui, Drew, Niketh, Manit</h5>
+
+        <img src="./media/Cars.jpg" width="100%" id="pics" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="container">
+        <div class="jumbotron text-center col-md-6" id="jumbo">
+          <h2 style="text-align: left;">Movement:</h2>
+
+          <div>
+            <button id="upButton" class="control-button" 
+                    onmousedown="moveCar('w')" 
+                    onmouseup="stopCar()">Forward</button>
+          </div>
+          <br />
+          <div>
+            <button id="leftButton" class="control-button" 
+                    onmousedown="moveCar('a')" 
+                    onmouseup="stopCar()">Left</button>
+
+            <button id="rightButton" class="control-button" 
+                    onmousedown="moveCar('d')" 
+                    onmouseup="stopCar()">Right</button>
+          </div>
+          <br />
+          <div>
+            <button id="downButton" class="control-button" 
+                    onmousedown="moveCar('s')" 
+                    onmouseup="stopCar()">Backward</button>
+          </div>
+
+          <h2 style="text-align: left;">Power Control:</h2>
+          <div>
+            <button class="control-button" onclick="powerUp()">Power Up</button>
+            <button class="control-button" onclick="powerDown()">Power Down</button>
+          </div>
+        </div>
+
+        <div class="jumbotron text-left col-md-6" id="jumbo">
+          <h2 style="text-align: left;">Car Info:</h2> 
+          <div id="info">
+            <div id="info-section">
+              Car Direction: <span id="direction">{}</span>
+            </div>
+            <div id="info-section">
+              Power: <span id="power">50</span>  
+            </div>
+            <div id="info-section">
+              CPU Temperature: <span id="cpu_temp">--</span> 
+            </div>
+            <div id="info-section">
+              Battery Voltage: <span id="battery">--</span> 
+            </div>
+            <div id="info-section">
+              Distance Traveled: <span id="distance">0</span>  
+            </div>
+            <div id="info-section">
+              Bluetooth return value: <span id="bluetooth">{}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container text-center">
+      <button class="refresh-button" onclick="refreshData()">Refresh CPU & Battery</button>
+    </div>
+  </body>
+</html>

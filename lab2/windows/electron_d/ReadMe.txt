@@ -1,0 +1,1 @@
+run npm install electron before use
