@@ -24,13 +24,23 @@ Hardware platform: **SunFounder PiCar-4WD** (Raspberry Pi 4).
   your own AWS IoT things.
 
 ### `final/` — Final project: YOLOv8 detection server on the PiCar
-- `camtest.py`, `camtest2.py`, `camtest3.py`, `detecttest.py` — Flask server
-  variants running real-time **YOLOv8** object detection on the car's camera
-  stream, with OpenWeatherMap integration (temperature/weather-aware logic)
-  and a small web UI (`index.html`).
-- `yolov8n.pt` — YOLOv8-nano weights; sample inputs/outputs included.
-- Requires an OpenWeatherMap API key (free tier) — insert it where marked
-  `YOUR_OPENWEATHERMAP_API_KEY`.
+
+Start with the camera preview to separate camera or driver issues from model
+and network issues. The four scripts are independent experiments.
+
+| Entry point | What it runs | What to check |
+| --- | --- | --- |
+| [camtest2.py](final/camtest2.py) | Local OpenCV preview | Camera index 0 and a working display |
+| [camtest3.py](final/camtest3.py) | Local YOLOv8 inference on camera frames | Preview first, then model loading and annotations |
+| [camtest.py](final/camtest.py) | Flask endpoint with a simulated input image and weather lookup | Image path and weather configuration |
+| [detecttest.py](final/detecttest.py) | Background capture, detection and weather tasks with a Flask status endpoint | Input mode, file paths and the status response |
+
+The two local previews do not require Flask or a weather API key. The server
+experiments expose `GET /detect_status`, which [index.html](final/index.html)
+requests from the same origin. Check the original lab paths before running on
+another device and keep any OpenWeatherMap credentials out of version control.
+
+[Sample input](final/football.jpeg) · [Annotated output](final/detected_football.jpeg) · [YOLOv8-nano weights](final/yolov8n.pt)
 
 ## Topics
 
